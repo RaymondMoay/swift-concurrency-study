@@ -66,8 +66,8 @@ func digHoles() -> String {
     // Only your own check can stop it.
 }
 
-say("--- 1. headphones on ---")
-await raiseFlagAfter250ms { digHoles() }
+// say("--- 1. headphones on ---")
+// await raiseFlagAfter250ms { digHoles() }
 
 // MARK: - 2. Picking apples — stop and KEEP what you have
 
@@ -84,8 +84,8 @@ func pickApples() -> String {
     // Use this for UI: show what loaded so far.
 }
 
-// say("--- 2. picking apples ---")
-// await raiseFlagAfter250ms { pickApples() }
+say("--- 2. picking apples ---")
+await raiseFlagAfter250ms { pickApples() }
 
 // MARK: - 3. Baking a pie — stop and THROW it away
 

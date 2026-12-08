@@ -48,6 +48,7 @@ actor Server {
         return "data:\(path)"
     }
 
+    // refresh token
     func refresh() async throws -> String {
         refreshes += 1
         stamp("  ↻ REFRESH #\(refreshes)")
@@ -69,14 +70,33 @@ actor AuthClient {
     private let server: Server
     private var token = "stale-token"        // starts expired on purpose
 
+    private var ongoingRefreshTask: Task<String, any Error>? = nil
+
     init(server: Server) { self.server = server }
 
     private func refreshToken() async throws -> String {
-        // Implement
+        let task = Task {
+            try await server.refresh()
+        }
+        ongoingRefreshTask = task
+        defer { ongoingRefreshTask = nil }
+        return try await task.value
     }
 
     func get(_ path: String) async throws -> String {
         // Implement
+        do {
+            return try await server.request(path, token: token)
+        } catch HTTPError.unauthorized {
+            if let ongoingRefreshTask {
+                token = try await ongoingRefreshTask.value
+            } else {
+                token = try await refreshToken()
+            }
+            return try await server.request(path, token: token)
+        } catch {
+            throw error
+        }
     }
 }
 
