@@ -1,0 +1,18 @@
+4_cancellation.swift
+  h_7bf6613e19d8a8 69-70,87-88
+6_auth_client.swift
+  h_7bf6613e19d8a8 51,73-74,78-83,88-99
+6_auth_client_answers.swift
+  h_7bf6613e19d8a8 1-170
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "bc3c21de29e61eaceee5de9b029cb659d3ec553d",
+  "prompts": {},
+  "humans": {
+    "h_7bf6613e19d8a8": {
+      "author": "Raymond Moay <moay.zi@foodpanda.com>"
+    }
+  }
+}
